@@ -334,7 +334,7 @@ function game() {
             ctx.fillStyle = "white";
             ctx.font = "30px Arial";
             ctx.fillText(`Score: ${score}`, 30, 80);
-            ctx.fillText(`Obstacles Destroyed: ${shotStar}`, 500, 80); 
+            ctx.fillText(`Obstacles Destroyed: ${shotStar}`, 450, 80); 
             break;
 
     }
