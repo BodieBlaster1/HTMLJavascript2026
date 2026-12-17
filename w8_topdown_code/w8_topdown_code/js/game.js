@@ -21,6 +21,12 @@ var bad = new GameObject();
 //var wall = [];
 var enemies = [];
 
+var bullets = [];
+
+var numOfBullets = 20;
+
+
+
 function init()
 {
     state = menu
@@ -99,6 +105,17 @@ function init()
     // wall[3].world = level
 
     sword.color = `#000000`;
+    for(var i = 0; i<numOfBullets;i++){
+    bullets[i] = new GameObject();
+    bullets[i].w = 15;
+    bullets[i].h = 15;
+    bullets[i].x = 15000;
+
+    bullets[i].color = 'black';
+    bullets[i].spawned = false;
+    bullets[i].world = level;
+
+}
 }
 
 init();
@@ -108,7 +125,9 @@ function menu()
 {
     if(clicked(button))
     {
+        init();
         state = game;
+        setTimeout(spawnBullet, 2000);
     }
     button.render()
 }
@@ -239,8 +258,44 @@ function game()
         enemies[i].render();
    }
 
+   for(let i = 0; i < bullets.length; i++){
+        bullets[i].move();
+        bullets[i].render();
+        if(bullets[i].overlaps(avatar)){
+           
+            clearTimeout(spawnBullet);
+             state=menu
+        }
+   }
+
     sword.render();
     avatar.render();
+    
+}
+
+
+
+function spawnBullet(){
+    console.log("bullet")
+    for(let i = 0; i<bullets.length; i++){
+        //console.log(bullets[i]);
+        if(bullets[i].spawned == false){
+            var enemy = Math.round(rand(0,3));
+            console.log(enemy);
+            bullets[i].x = enemies[enemy].x;
+            bullets[i].y = enemies[enemy].y;
+            var dx = avatar.x - bullets[i].x;
+            var dy = avatar.y - bullets[i].y;
+            var angle = Math.atan2(dy,dx);
+
+            bullets[i].vx = Math.cos(angle) * 5;
+            bullets[i].vy = Math.sin(angle) * 5;
+            bullets[i].spawned = true;
+            
+            setTimeout(spawnBullet, 2000);
+            break;
+        }
+    }
     
 }
 

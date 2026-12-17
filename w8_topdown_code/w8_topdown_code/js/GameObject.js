@@ -23,6 +23,7 @@ class GameObject
     //jump boolean
     this.canJump = false;
     this.world = {x:0, y:0}
+    this.spawned = false;
 
      this.img = {
         src:document.querySelector(_id),
@@ -97,7 +98,6 @@ class GameObject
         this.orbitAngle += this.orbitSpeed;
         var targetX = this.orbit.ox + Math.sin(this.orbitAngle) * this.orbitRadius; 
         var targetY = this.orbit.oy + Math.cos(this.orbitAngle) * this.orbitRadius; 
-        console.log(targetX,targetY)
         this.x = targetX += this.vx;
         this.y = targetY += this.vy;
     }
